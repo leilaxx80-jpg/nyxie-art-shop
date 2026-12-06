@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>nyxie art shop ♡</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+  --purple:#7951a8;
+  --deep:#65418e;
+  --light:#eadbfa;
+  --pink:#f5eaff;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;font-family:Nunito,sans-serif;color:var(--deep);
+  background:radial-gradient(ellipse at 15% 15%,#f8eaff 0%,transparent 42%),
+  radial-gradient(ellipse at 85% 50%,#e5cafa 0%,transparent 45%),
+  linear-gradient(145deg,#e6d2fa,#f3e5ff 50%,#dfc5f7);
+  min-height:100vh;padding-bottom:110px
+}
+button{font-family:inherit;cursor:pointer}
+.app{max-width:520px;margin:auto;padding:18px 17px 30px}
+.header{display:flex;justify-content:space-between;align-items:flex-start;padding:13px 15px 20px}
+.logo{font-size:39px;line-height:.9;font-weight:900;letter-spacing:-2px}
+.logo span{display:block;font-size:24px;letter-spacing:0;margin-top:6px;color:#9470bd}
+.studio{font-size:14px;font-weight:800;margin-top:12px;color:#8965b1}
+.hero{
+  position:relative;min-height:350px;overflow:hidden;border-radius:35px;
+  border:2px solid rgba(255,255,255,.8);
+  background:linear-gradient(130deg,#e9d8fa,#d6b8f1);
+  box-shadow:0 15px 35px rgba(111,70,153,.16)
+}
+.hero-copy{position:relative;z-index:2;padding:34px 22px;width:70%}
+.tag{display:inline-block;background:#ffffffa6;padding:7px 14px;border-radius:30px;font-size:13px;font-weight:800}
+.hero h1{font-size:27px;line-height:1.15;margin:20px 0 13px;font-weight:900}
+.hero p{font-size:16px;line-height:1.4;color:#8262a8;margin:0 0 22px}
+.main-btn,.wide-btn{
+  border:0;color:white;font-size:15px;font-weight:800;border-radius:30px;padding:14px 22px;
+  background:linear-gradient(110deg,#a67bd1,#8055b5);box-shadow:0 7px 16px #a77dcc55
+}
+.hero-art{position:absolute;right:-15px;bottom:-7px;width:60%;height:92%;z-index:1;pointer-events:none}
+.sparkle{position:absolute;color:white;font-size:29px;z-index:3;text-shadow:0 0 10px white}
+.s1{top:17px;left:44%}.s2{top:35px;right:28%}.s3{bottom:25px;right:13%}.s4{top:100px;left:48%}
+.section-heading{display:flex;align-items:center;justify-content:space-between;margin:32px 5px 17px}
+.section-heading h2{font-size:21px;margin:0;font-weight:900}
+.section-heading button{background:none;border:0;color:#8965b1;font-size:14px;font-weight:800}
+.services{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.service-card{
+  min-width:0;display:flex;align-items:center;gap:10px;padding:13px 10px;min-height:160px;
+  border-radius:29px;background:#ffffff9e;border:1px solid #ffffffcc;
+  box-shadow:0 9px 22px #7248971a
+}
+.service-art{flex:0 0 43%;height:112px;overflow:hidden;border-radius:22px;background:#e6d3f5}
+.service-art svg{width:100%;height:100%;display:block}
+.service-info{flex:1;min-width:0}
+.service-name{font-size:13px;line-height:1.2;font-weight:800;min-height:36px}
+.price{font-size:21px;font-weight:900;margin:6px 0 10px}
+.order-btn{
+  border:0;color:white;background:linear-gradient(110deg,#b18bd8,#8e62bd);
+  border-radius:25px;padding:9px 13px;font-size:12px;font-weight:800;width:100%
+}
+.footer-banner{
+  margin:32px 2px 20px;padding:27px 20px;border:1px solid white;border-radius:32px;
+  background:#ffffff59;text-align:center;box-shadow:0 10px 24px #a77dcc22
+}
+.footer-banner strong{display:block;font-size:24px;font-weight:900}
+.footer-banner p{margin:8px 0 0;color:#8d6ab2}
+.bottom-nav{
+  position:fixed;z-index:20;bottom:12px;left:50%;transform:translateX(-50%);
+  width:min(94%,490px);display:flex;justify-content:space-around;padding:9px;
+  border-radius:35px;border:2px solid #ffffffd9;background:#ffffffc7;
+  box-shadow:0 10px 35px #76509b30;backdrop-filter:blur(18px)
+}
+.nav-item{flex:1;border:0;border-radius:25px;padding:9px 3px 6px;color:#9876b9;background:transparent;font-size:12px;font-weight:800}
+.nav-item .nav-icon{display:block;font-size:24px;margin-bottom:2px}
+.nav-item.active{background:#ead8fb;color:#70489d}
+.page{display:none}.page.active{display:block}
+.profile-card,.info-card,.profile-streak-card{
+  background:#ffffffa6;border:1px solid white;border-radius:27px;padding:22px;margin-bottom:14px;
+  box-shadow:0 8px 20px #8155a522
+}
+.avatar{width:75px;height:75px;border-radius:50%;background:#ddc4f4;object-fit:cover;border:3px solid white}
+.profile-name{font-size:21px;font-weight:900;margin-top:10px}
+.profile-username{color:#9978b9;font-size:14px}
+.balance{font-size:29px;font-weight:900;margin:8px 0 14px}
+.wide-btn{width:100%;padding:14px;border-radius:25px;font-size:15px;font-weight:900;margin-top:8px}
+.profile-streak-title{font-size:18px;font-weight:900;margin-bottom:6px}
+.profile-streak-subtitle{color:#9978b9;font-size:12px;margin-bottom:15px}
+.profile-streak-row{display:grid;grid-template-columns:1fr 1fr auto;align-items:center;gap:7px;padding:12px 8px;border-bottom:1px solid #e8dcf5;font-size:12px}
+.profile-streak-row:last-child{border-bottom:0}
+.profile-streak-head{color:#9978b9;font-weight:900}
+.profile-streak-reward{color:#8055b5;font-weight:900}
+.profile-streak-status{color:#a18bb8;font-weight:800;text-align:right}
+.profile-streak-status.done{color:#7951a8}
+.profile-streak-note{margin-top:12px;color:#9978b9;font-size:11px;line-height:1.5}
+.modal-bg{
+  display:none;position:fixed;z-index:50;inset:0;background:#371e754d;backdrop-filter:blur(7px);
+  align-items:center;justify-content:center;padding:18px
+}
+.modal-bg.show{display:flex}
+.modal{
+  width:100%;max-width:410px;background:#fbf5ff;border:2px solid white;border-radius:30px;
+  padding:23px;box-shadow:0 15px 50px #44215b44;max-height:90vh;overflow-y:auto
+}
+.modal h2{margin:0 0 8px;font-size:23px}
+.modal p{color:#8d70aa;font-size:14px}
+.modal input,.modal textarea,.modal select{
+  display:block;width:100%;margin:10px 0;border:1px solid #dfc8f2;background:white;
+  border-radius:15px;padding:13px;color:#65418e;font-family:inherit;font-size:14px;outline:none
+}
+.modal textarea{min-height:85px;resize:vertical}
+.close-btn{border:0;background:#eee0fa;color:#76529a;border-radius:20px;padding:12px;width:100%;margin-top:8px;font-weight:800}
+.mission-card,.inspiration-card{
+  position:relative;overflow:hidden;margin:25px 0;padding:21px 17px;border-radius:30px;
+  border:1px solid #ffffffed;background:linear-gradient(145deg,#ffffffc7,#ebdafa);
+  box-shadow:0 12px 30px #68418e22
+}
+.mission-title,.inspiration-heading{text-align:center;font-size:19px;font-weight:900;margin-bottom:9px}
+.mission-description,.inspiration-subtitle{text-align:center;color:#8262a8;font-size:13px;line-height:1.5}
+.mission-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:15px}
+.mission-btn{border:0;border-radius:22px;padding:13px 8px;font-size:13px;font-weight:900}
+.channel-btn{color:#78549e;background:white;border:1px solid #ddc8f1}
+.check-btn{color:white;background:linear-gradient(115deg,#ad7bd7,#7548ac)}
+.mission-status{display:none;margin-top:13px;padding:11px 12px;border-radius:16px;background:#de caf4;color:#70499b;font-size:12px;font-weight:900}
+.mission-status.visible{display:block}
+.jar-stage{position:relative;height:240px;display:flex;align-items:center;justify-content:center;margin:4px auto 0}
+.jar-aura{position:absolute;width:190px;height:190px;border-radius:50%;background:conic-gradient(#ff70d5,#9c78ff,#55eaff,#7dffbd,#fff078,#ff70d5);filter:blur(48px);opacity:.55;animation:spin 8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.jar-svg{position:relative;z-index:2;width:178px;height:215px;filter:drop-shadow(0 0 12px #b58be6);animation:float 4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-7px) rotate(1deg)}}
+.jar-lights{position:absolute;inset:5px;z-index:4;pointer-events:none}
+.jar-lights i{position:absolute;width:9px;height:9px;border-radius:50%;background:var(--c);box-shadow:0 0 15px var(--c);animation:glow 1.8s infinite alternate}
+.jar-lights i:nth-child(1){left:17%;top:20%;--c:#ff77d9}
+.jar-lights i:nth-child(2){left:29%;top:8%;--c:#b78aff}
+.jar-lights i:nth-child(3){left:50%;top:3%;--c:#6ceaff}
+.jar-lights i:nth-child(4){right:25%;top:10%;--c:#8affc5}
+.jar-lights i:nth-child(5){right:14%;top:25%;--c:#fff080}
+.jar-lights i:nth-child(6){right:13%;top:65%;--c:#ff8be5}
+.jar-lights i:nth-child(7){left:16%;top:70%;--c:#75eaff}
+.jar-lights i:nth-child(8){left:28%;bottom:8%;--c:#c49aff}
+.jar-lights i:nth-child(9){right:28%;bottom:7%;--c:#9affc7}
+.jar-lights i:nth-child(10){left:7%;top:45%;--c:#fff080}
+.jar-lights i:nth-child(11){right:7%;top:45%;--c:#b78aff}
+.jar-lights i:nth-child(12){left:50%;bottom:1%;--c:#ff83d9}
+@keyframes glow{to{opacity:1;transform:scale(1.4)}}
+.jar-count{text-align:center;font-size:25px;font-weight:900}
+.jar-count small{font-size:13px;color:#9473b2}
+.jar-collect{
+  display:block;width:100%;max-width:280px;margin:13px auto 0;padding:14px;border:0;border-radius:25px;
+  color:white;font-size:14px;font-weight:900;background:linear-gradient(110deg,#b58ae0,#8052b4);
+  box-shadow:0 7px 20px #9464c755
+}
+.jar-collect:disabled{opacity:.55;cursor:not-allowed}
+.jar-timer-row{display:flex;justify-content:center;flex-wrap:wrap;gap:7px;margin-top:13px;color:#8e6ab1;font-size:12px;font-weight:800}
+.jar-timer{color:#70479c;font-size:17px;font-weight:900}
+.day-pill{padding:5px 10px;border-radius:20px;background:#ead9fc;color:#70499b;font-size:11px;font-weight:900}
+.cooldown-track{height:9px;margin:12px 4px 0;border-radius:20px;overflow:hidden;background:#936ab32b}
+.cooldown-fill{height:100%;border-radius:inherit;background:linear-gradient(90deg,#a978d3,#e0c3ff,#a978d3);transition:width .5s}
+.streak-label{text-align:center;color:#9877b8;font-size:11px;font-weight:800;margin-top:10px}
+.streak-track{display:flex;gap:6px;margin-top:9px}
+.streak-day{flex:1;min-width:0;padding:8px 2px;text-align:center;border-radius:13px;background:#ffffffa6;border:1px solid white;color:#aa91c1;font-size:10px;font-weight:900}
+.streak-day.active{color:white;background:linear-gradient(120deg,#e77bd8,#9b79ed,#65cffa,#8be7bd);box-shadow:0 0 12px #c18bff}
+.bonus-note{text-align:center;color:#9877b8;font-size:11px;line-height:1.4;margin-top:12px}
+@media(max-width:370px){
+ .service-card{padding:9px 7px;gap:7px}.service-art{height:95px}
+ .service-name{font-size:11px}.price{font-size:18px}
+ .order-btn{font-size:11px;padding:8px 5px}
+ .hero-copy{width:76%;padding-left:18px}.hero h1{font-size:24px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<section class="page active" id="home">
+  <header class="header">
+    <div class="logo">nyxie <span>art shop ♡</span></div>
+    <div class="studio">ART STUDIO ✦</div>
+  </header>
+
+  <div class="hero">
+    <div class="sparkle s1">✧</div><div class="sparkle s2">♡</div>
+    <div class="sparkle s3">✧</div><div class="sparkle s4">♡</div>
+    <div class="hero-copy">
+      <span class="tag">Твоя арт-студия ♡</span>
+      <h1>Арт, дизайн<br>и вдохновение ✦</h1>
+      <p>Создавай уникальный контент вместе с nyxie!</p>
+      <button class="main-btn" onclick="showPage('services')">Перейти в каталог →</button>
+    </div>
+    <svg class="hero-art" viewBox="0 0 300 370" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="hair" x1="0" y1="0" x2="1" y2="1">
+          <stop stop-color="#392746"/><stop offset=".55" stop-color="#67466f"/><stop offset="1" stop-color="#a17cba"/>
+        </linearGradient>
+        <linearGradient id="skin" x1="0" y1="0" x2="1" y2="1">
+          <stop stop-color="#ffe4e9"/><stop offset="1" stop-color="#eebdcc"/>
+        </linearGradient>
+      </defs>
+      <path d="M75 160 Q20 70 95 30 Q165 -15 245 45 Q315 95 280 230 L300 370 L25 370 Q10 240 75 160Z" fill="url(#hair)"/>
+      <path d="M85 95 Q30 160 60 290 Q30 330 55 370 L15 370 Q-5 200 85 95Z" fill="#50345f"/>
+      <path d="M220 70 Q305 110 275 270 Q300 330 280 370 L250 370 Q285 220 220 70Z" fill="#493052"/>
+      <path d="M72 145 Q55 15 180 24 Q280 28 276 155" fill="none" stroke="#e9d8fa" stroke-width="18"/>
+      <path d="M72 145 Q55 15 180 24 Q280 28 276 155" fill="none" stroke="#a98ac8" stroke-width="5"/>
+      <rect x="50" y="115" width="36" height="90" rx="18" fill="#d9c2ee" stroke="#9e7dbb" stroke-width="5"/>
+      <rect x="258" y="112" width="37" height="92" rx="18" fill="#d9c2ee" stroke="#9e7dbb" stroke-width="5"/>
+      <circle cx="68" cy="158" r="10" fill="#ad8acb"/><circle cx="277" cy="158" r="11" fill="#ad8acb"/>
+      <path d="M105 100 Q180 55 235 105 Q252 170 218 231 Q190 276 132 241 Q86 207 90 145Z" fill="url(#skin)"/>
+      <path d="M76 137 Q58 49 151 35 Q245 23 264 100 Q239 83 221 95 Q205 53 187 97 Q170 55 151 111 Q128 75 112 139 Q94 110 76 157Z" fill="url(#hair)"/>
+      <path d="M98 105 Q122 62 146 99 Q154 115 147 151 Q126 116 105 145Z" fill="#4a3158"/>
+      <path d="M159 82 Q194 53 209 102 Q211 126 197 153 Q191 105 159 82Z" fill="#493052"/>
+      <ellipse cx="139" cy="164" rx="15" ry="22" fill="#60406c"/><ellipse cx="202" cy="160" rx="14" ry="21" fill="#60406c"/>
+      <ellipse cx="142" cy="159" rx="5" ry="8" fill="white"/><ellipse cx="205" cy="155" rx="5" ry="8" fill="white"/>
+      <path d="M122 143 Q138 130 153 145 M188 141 Q205 128 217 144" fill="none" stroke="#493052" stroke-width="5" stroke-linecap="round"/>
+      <ellipse cx="119" cy="190" rx="15" ry="7" fill="#e99cb5" opacity=".55"/>
+      <ellipse cx="222" cy="187" rx="14" ry="7" fill="#e99cb5" opacity=".55"/>
+      <path d="M161 204 Q174 215 187 202" fill="none" stroke="#b56e8a" stroke-width="3" stroke-linecap="round"/>
+      <path d="M118 240 Q70 260 65 370 L253 370 Q246 278 209 238 Q176 267 118 240Z" fill="#eee2f8"/>
+      <path d="M107 247 Q48 245 39 320 Q34 361 95 370 L145 299Z M211 246 Q264 251 280 325 Q286 361 234 370 L177 297Z" fill="#f8efff"/>
+      <path d="M131 249 Q155 280 188 249" fill="none" stroke="#c5a6dc" stroke-width="5"/>
+    </svg>
+  </div>
+
+  <section class="mission-card">
+    <div class="mission-title">Фиолетовые реакции в канале 💜</div>
+    <p class="mission-description">
+      Перейди в наш Telegram-канал с артами и поставь фиолетовое сердечко 💜
+      на 3 последних поста. Автоматическая проверка реакций пока не подключена.
+    </p>
+    <div class="mission-actions">
+      <button class="mission-btn channel-btn" onclick="openChannel()">Открыть канал</button>
+      <button class="mission-btn check-btn" onclick="checkMission()">Проверить</button>
+    </div>
+    <div class="mission-status" id="missionStatus"></div>
+  </section>
+
+  <section class="inspiration-card">
+    <div class="inspiration-heading">✦ Баночка вдохновения ✦</div>
+    <div class="inspiration-subtitle">Собирай магию и копи бонусные рубли</div>
+    <div class="jar-stage">
+      <div class="jar-aura"></div>
+      <div class="jar-lights" aria-hidden="true">
+        <i></i><i></i><i></i><i></i><i></i><i></i>
+        <i></i><i></i><i></i><i></i><i></i><i></i>
+      </div>
+      <svg class="jar-svg" viewBox="0 0 180 220" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="jarLiquid" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#ff9eea"/><stop offset="50%" stop-color="#b99aff"/><stop offset="100%" stop-color="#72eaff"/>
+          </linearGradient>
+          <clipPath id="jarClip"><path d="M40 53 Q40 44 51 44 L129 44 Q140 44 140 53 L145 177 Q145 193 129 193 L51 193 Q35 193 35 177Z"/></clipPath>
+        </defs>
+        <ellipse cx="90" cy="204" rx="56" ry="8" fill="#9d71c6" opacity=".22"/>
+        <g clip-path="url(#jarClip)">
+          <rect x="30" y="44" width="120" height="155" fill="#ffffff55"/>
+          <path id="jarLiquidShape" d="M35 150 Q60 145 90 151 Q120 145 145 150 L145 200 L35 200Z" fill="url(#jarLiquid)"/>
+          <path d="M38 161 Q65 155 90 162 Q118 155 142 161" fill="none" stroke="#f8eaff" stroke-width="2"/>
+          <path d="M65 128l4 10 10 4-10 4-4 10-4-10-10-4 10-4Z M111 151l3 7 7 3-7 3-3 7-3-7-7-3 7-3Z" fill="#fff6bd"/>
+          <circle cx="53" cy="174" r="3" fill="white"/><circle cx="125" cy="124" r="3" fill="white"/>
+        </g>
+        <path d="M40 53 Q40 44 51 44 L129 44 Q140 44 140 53 L145 177 Q145 193 129 193 L51 193 Q35 193 35 177Z" fill="none" stroke="white" stroke-width="4"/>
+        <path d="M51 67 Q47 105 51 133" fill="none" stroke="white" stroke-width="4" stroke-linecap="round"/>
+        <path d="M48 36 Q48 29 56 29 L124 29 Q132 29 132 36 L136 47 L44 47Z" fill="#b995d6" stroke="white" stroke-width="3"/>
+      </svg>
+    </div>
+    <div class="jar-count"><span id="bonusBalance">0</span> ₽ <small>бонусный баланс</small></div>
+    <button class="jar-collect" id="collectBonusBtn" onclick="collectBonus()">✦ Собрать вдохновение</button>
+    <div class="jar-timer-row">
+      <span>Следующий сбор через</span><span class="jar-timer" id="jarTimer">00:00:00</span>
+      <span class="day-pill" id="dayPill">1 день</span>
+    </div>
+    <div class="cooldown-track"><div class="cooldown-fill" id="cooldownFill"></div></div>
+    <div class="streak-label">НЕОНОВАЯ СЕРИЯ ДНЕЙ</div>
+    <div class="streak-track" id="streakTrack">
+      <div class="streak-day" data-day="1">1 день</div><div class="streak-day" data-day="2">2 день</div>
+      <div class="streak-day" data-day="3">3 день</div><div class="streak-day" data-day="4">4 день</div>
+      <div class="streak-day" data-day="5">5 день</div><div class="streak-day" data-day="6">6 день</div>
+      <div class="streak-day" data-day="7">7 день</div>
+    </div>
+    <div class="bonus-note" id="bonusMultiplierNote">
+      Бонусы из баночки пока отображаются как игровая функция и не списываются при оплате.
+    </div>
+  </section>
+
+  <div class="section-heading">
+    <h2>✦ Популярные услуги</h2><button onclick="showPage('services')">Все услуги ›</button>
+  </div>
+  <div class="services" id="popularServices"></div>
+  <div class="footer-banner"><strong>✦ nyxie art shop ♡</strong><p>Идеи, которые оживают на холсте ♡</p></div>
+</section>
+
+<section class="page" id="services">
+  <div class="section-heading"><h2>♡ Каталог услуг</h2></div>
+  <div class="services" id="allServices"></div>
+</section>
+
+<section class="page" id="profile">
+  <div class="section-heading"><h2>♡ Мой профиль</h2></div>
+  <div class="profile-card">
+    <img class="avatar" id="avatar" src="" alt="Аватар">
+    <div class="profile-name" id="userName">Гость nyxie</div>
+    <div class="profile-username" id="userUsername">@telegram_user</div>
+  </div>
+  <div class="info-card">
+    <div>💜 Оплата заказов</div>
+    <div class="balance">Telegram Stars ⭐</div>
+    <p>Оплата выбранной услуги проходит через защищённый счёт Telegram.</p>
+  </div>
+  <div class="profile-streak-card">
+    <div class="profile-streak-title">♡ Ежедневные награды</div>
+    <div class="profile-streak-subtitle">Следи за своей серией дней!</div>
+    <div class="profile-streak-row profile-streak-head"><span>День</span><span>Награда</span><span>Статус</span></div>
+    <div id="profileStreakDays"></div>
+    <div class="profile-streak-note">✦ Награды здесь показывают прогресс серии. Они не начисляются отдельно на баланс.</div>
+  </div>
+  <div class="info-card">
+    <h3>🛍 Мои заказы</h3><p>Чтобы уточнить статус заказа, напиши художнику в Telegram.</p>
+    <button class="wide-btn" onclick="openArtist()">Мои заказы</button>
+  </div>
+  <div class="info-card">
+    <h3>🎨 Портфолио</h3><p>Посмотри примеры работ и вдохновись новыми идеями!</p>
+    <button class="wide-btn" onclick="openArtist()">Открыть портфолио</button>
+  </div>
+  <div class="info-card">
+    <h3>💌 Поддержка</h3><p>Есть вопросы? Напиши художнику.</p>
+    <button class="wide-btn" onclick="openArtist()">Написать</button>
+  </div>
+</section>
+</div>
+
+<nav class="bottom-nav">
+  <button class="nav-item active" onclick="showPage('home',this)"><span class="nav-icon">⌂</span>Главная</button>
+  <button class="nav-item" onclick="showPage('services',this)"><span class="nav-icon">◉</span>Услуги</button>
+  <button class="nav-item" onclick="showPage('profile',this)"><span class="nav-icon">♙</span>Профиль</button>
+</nav>
+
+<div class="modal-bg" id="orderModal">
+  <div class="modal">
+    <h2>♡ Оформление заказа</h2>
+    <p id="chosenService">Выбранная услуга</p>
+    <input id="customerName" maxlength="100" placeholder="Как к тебе обращаться?">
+    <input id="contact" maxlength="100" placeholder="Твой Telegram @username">
+    <textarea id="details" maxlength="1500" placeholder="Опиши, что хочешь заказать..."></textarea>
+    <button class="wide-btn" id="payButton" onclick="sendOrder()">Оплатить в Telegram ⭐</button>
+    <button class="close-btn" onclick="closeModal('orderModal')">Закрыть</button>
+  </div>
+</div>
+
+<script>
+const tg = window.Telegram?.WebApp;
+if (tg) { tg.ready(); tg.expand(); }
+
+const ARTIST_USERNAME = 'vexia1';
+const CHANNEL_URL = 'https://t.me/ТВОЙ_КАНАЛ';
+const API_BASE = 'https://YOUR-SERVER-DOMAIN';
+const BONUS_STORAGE_KEY = 'nyxie_reactions_bonus_v1';
+const ONE_HOUR = 60 * 60 * 1000;
+const ONE_DAY = 24 * 60 * 60 * 1000;
+
+const services = [
+  {name:'Арт по пояс',stars:15,art:'girl'},
+  {name:'Аватарка для соцсетей',stars:10,art:'blonde'},
+  {name:'Оформление канала/профиля',stars:20,art:'cat'},
+  {name:'Стикерпак',stars:26,art:'chibi'}
+];
+
+let bonusData = {bonus:0,lastJarCollect:0,streak:0,lastMissionDate:''};
+
+function loadBonusData(){
+  try{
+    const saved=JSON.parse(localStorage.getItem(BONUS_STORAGE_KEY));
+    if(saved && typeof saved==='object') bonusData={...bonusData,...saved};
+  }catch(e){console.warn(e)}
+}
+function saveBonusData(){localStorage.setItem(BONUS_STORAGE_KEY,JSON.stringify(bonusData))}
+function getLocalDateKey(timestamp=Date.now()){
+  const d=new Date(timestamp);
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+}
+function openChannel(){
+  if(tg?.openTelegramLink)tg.openTelegramLink(CHANNEL_URL);
+  else window.open(CHANNEL_URL,'_blank');
+}
+function checkMission(){
+  const status=document.getElementById('missionStatus');
+  status.className='mission-status visible';
+  status.textContent='Автоматическая проверка реакций пока не подключена 💜';
+}
+function collectBonus(){
+  const now=Date.now();
+  const elapsed=now-Number(bonusData.lastJarCollect||0);
+  if(bonusData.lastJarCollect && elapsed<ONE_HOUR)return;
+  const reward=Math.floor(Math.random()*16)+5;
+  bonusData.bonus=Math.max(0,Number(bonusData.bonus)||0)+reward;
+  bonusData.lastJarCollect=now;
+  saveBonusData();
+  renderBonusUI();
+  const btn=document.getElementById('collectBonusBtn');
+  btn.textContent=`✦ Получено +${reward} ₽`;
+  setTimeout(renderBonusUI,1800);
+}
+function formatTime(ms){
+  const t=Math.max(0,Math.ceil(ms/1000));
+  return [Math.floor(t/3600),Math.floor(t%3600/60),t%60].map(x=>String(x).padStart(2,'0')).join(':');
+}
+function renderProfileStreak(){
+  const c=document.getElementById('profileStreakDays');
+  const streak=Math.max(0,Number(bonusData.streak)||0);
+  c.innerHTML=Array.from({length:7},(_,i)=>{
+    const day=i+1,done=day<=streak;
+    return `<div class="profile-streak-row"><span>День ${day}</span><span class="profile-streak-reward">${day*5} ₽</span><span class="profile-streak-status ${done?'done':''}">${done?'✓ Получено':'Ожидает'}</span></div>`;
+  }).join('');
+}
+function renderBonusUI(){
+  const bonus=Math.max(0,Number(bonusData.bonus)||0);
+  document.getElementById('bonusBalance').textContent=bonus;
+  renderProfileStreak();
+  const last=Number(bonusData.lastJarCollect||0);
+  const remaining=Math.max(0,ONE_HOUR-(Date.now()-last));
+  const btn=document.getElementById('collectBonusBtn');
+  if(!last||remaining<=0){
+    document.getElementById('jarTimer').textContent='00:00:00';
+    document.getElementById('cooldownFill').style.width='100%';
+    btn.disabled=false;btn.textContent='✦ Собрать вдохновение';
+  }else{
+    document.getElementById('jarTimer').textContent=formatTime(remaining);
+    document.getElementById('cooldownFill').style.width=`${remaining/ONE_HOUR*100}%`;
+    btn.disabled=true;btn.textContent='✧ Баночка заряжается...';
+  }
+  document.getElementById('dayPill').textContent=`${Math.max(1,Number(bonusData.streak)||1)} день`;
+  document.querySelectorAll('.streak-day').forEach(el=>{
+    const d=Number(el.dataset.day);
+    el.classList.toggle('active',d<=Number(bonusData.streak||0));
+    el.classList.toggle('today',d===Number(bonusData.streak||0)&&d>0);
+  });
+  const liquid=document.getElementById('jarLiquidShape');
+  if(liquid){
+    const fill=Math.min(1,bonus/200),top=178-fill*65;
+    liquid.setAttribute('d',`M35 ${top} Q60 ${top-5} 90 ${top} Q120 ${top-5} 145 ${top} L145 200 L35 200Z`);
+  }
+}
+setInterval(renderBonusUI,1000);
+
+function characterArt(type){
+ const drawings={
+ girl:`<svg viewBox="0 0 130 140" xmlns="http://www.w3.org/2000/svg"><rect width="130" height="140" rx="20" fill="#d9c1ef"/><path d="M22 135Q10 25 65 15Q125 5 113 135" fill="#493052"/><ellipse cx="66" cy="72" rx="34" ry="40" fill="#ffe0e8"/><path d="M30 62Q20 15 69 17Q115 20 103 65Q88 40 77 48Q63 27 50 61Q35 45 30 62Z" fill="#493052"/><ellipse cx="52" cy="75" rx="7" ry="10" fill="#60406b"/><ellipse cx="79" cy="75" rx="7" ry="10" fill="#60406b"/><circle cx="54" cy="72" r="3" fill="white"/><circle cx="81" cy="72" r="3" fill="white"/><path d="M61 94Q68 100 75 93" fill="none" stroke="#b76d89" stroke-width="2"/><path d="M35 112Q65 94 98 112L120 140H10Z" fill="#f7edff"/></svg>`,
+ blonde:`<svg viewBox="0 0 130 140" xmlns="http://www.w3.org/2000/svg"><rect width="130" height="140" rx="20" fill="#eadcf8"/><path d="M20 135Q10 18 65 12Q120 14 112 135Z" fill="#d9c2ec"/><ellipse cx="66" cy="73" rx="32" ry="39" fill="#ffe6e9"/><path d="M33 59Q29 18 75 23Q100 23 101 62Q78 47 67 43Q52 62 33 59Z" fill="#f5e6ff"/><ellipse cx="54" cy="80" rx="5" ry="7" fill="#75517d"/><ellipse cx="85" cy="80" rx="5" ry="7" fill="#75517d"/><path d="M64 97Q72 102 79 95" stroke="#c47b9a" stroke-width="2" fill="none"/><path d="M34 111Q64 100 98 112L120 140H10Z" fill="#f8f0ff"/></svg>`,
+ cat:`<svg viewBox="0 0 130 140" xmlns="http://www.w3.org/2000/svg"><rect width="130" height="140" rx="20" fill="#dfc9f1"/><path d="M20 50L20 12L51 34Q66 27 79 34L110 12L109 56Q123 104 65 117Q8 105 20 50Z" fill="#30263c"/><ellipse cx="48" cy="68" rx="9" ry="12" fill="#f4e8ff"/><ellipse cx="82" cy="68" rx="9" ry="12" fill="#f4e8ff"/><path d="M61 85L69 85L65 91Z" fill="#e8a6c2"/><path d="M65 91Q56 101 50 92M65 91Q74 101 80 92" fill="none" stroke="#e9c9e8" stroke-width="2"/><path d="M20 112Q65 95 110 112L125 140H5Z" fill="#f6edff"/></svg>`,
+ chibi:`<svg viewBox="0 0 130 140" xmlns="http://www.w3.org/2000/svg"><rect width="130" height="140" rx="20" fill="#e2cff5"/><path d="M17 57L12 12L48 33Q67 20 85 33L118 12L111 65Z" fill="#493052"/><ellipse cx="65" cy="75" rx="47" ry="48" fill="#50355e"/><ellipse cx="65" cy="79" rx="36" ry="38" fill="#ffe4ed"/><ellipse cx="49" cy="78" rx="7" ry="10" fill="#60406b"/><ellipse cx="81" cy="78" rx="7" ry="10" fill="#60406b"/><circle cx="51" cy="74" r="3" fill="white"/><circle cx="83" cy="74" r="3" fill="white"/><path d="M57 99Q65 108 75 98" fill="none" stroke="#bd7596" stroke-width="3"/><path d="M24 117Q65 103 106 117L124 140H6Z" fill="#f9f0ff"/></svg>`
+ };
+ return drawings[type]||drawings.girl;
+}
+function createServiceCard(service,index){
+ return `<article class="service-card">
+   <div class="service-art">${characterArt(service.art)}</div>
+   <div class="service-info">
+     <div class="service-name">${service.name}</div>
+     <div class="price">${service.stars} ⭐</div>
+     <button class="order-btn" onclick="openOrder(${index})">Заказать</button>
+   </div>
+ </article>`;
+}
+function renderServices(){
+ document.getElementById('popularServices').innerHTML=services.map(createServiceCard).join('');
+ document.getElementById('allServices').innerHTML=services.map(createServiceCard).join('');
+}
+function showPage(page){
+ document.querySelectorAll('.page').forEach(el=>el.classList.remove('active'));
+ document.getElementById(page).classList.add('active');
+ document.querySelectorAll('.nav-item').forEach(el=>el.classList.remove('active'));
+ const index={home:0,services:1,profile:2}[page];
+ document.querySelectorAll('.nav-item')[index].classList.add('active');
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function openModal(id){document.getElementById(id).classList.add('show')}
+function closeModal(id){document.getElementById(id).classList.remove('show')}
+
+let selectedService=null;
+function openOrder(index){
+ selectedService=services[index];
+ document.getElementById('chosenService').textContent=
+   `${selectedService.name} — ${selectedService.stars} ⭐`;
+ openModal('orderModal');
+}
+async function sendOrder(){
+ const name=document.getElementById('customerName').value.trim();
+ const contact=document.getElementById('contact').value.trim();
+ const details=document.getElementById('details').value.trim();
+ if(!name||!details){alert('Заполни имя и описание заказа ♡');return}
+ if(!tg||!tg.initData){alert('Открой магазин внутри Telegram, чтобы оплатить заказ.');return}
+ if(!selectedService){alert('Сначала выбери услугу.');return}
+ const button=document.getElementById('payButton');
+ button.disabled=true;button.textContent='Создаём счёт...';
+ try{
+   const response=await fetch(`${API_BASE}/api/invoice`,{
+     method:'POST',
+     headers:{'Content-Type':'application/json'},
+     body:JSON.stringify({
+       initData:tg.initData,
+       service:selectedService.name,
+       customerName:name,
+       contact,
+       details
+     })
+   });
+   const result=await response.json();
+   if(!response.ok||!result.ok)throw new Error(result.error||'Не удалось создать счёт');
+   closeModal('orderModal');
+   tg.openInvoice(result.invoiceUrl,status=>{
+     if(status==='paid'){
+       alert('Оплата отправлена! Telegram подтверждает платёж. Спасибо за заказ 💜');
+     }else if(status==='cancelled'){
+       alert('Оплата отменена. Ты можешь оформить заказ снова.');
+     }else if(status==='failed'){
+       alert('Платёж не прошёл. Попробуй ещё раз.');
+     }
+   });
+ }catch(error){
+   alert(error.message||'Ошибка соединения с сервером');
+ }finally{
+   button.disabled=false;button.textContent='Оплатить в Telegram ⭐';
+ }
+}
+function openArtist(){
+ const url='https://t.me/'+ARTIST_USERNAME;
+ if(tg?.openTelegramLink)tg.openTelegramLink(url);else window.open(url,'_blank');
+}
+function loadTelegramProfile(){
+ const user=tg?.initDataUnsafe?.user;
+ if(user){
+   const fullName=[user.first_name,user.last_name].filter(Boolean).join(' ');
+   document.getElementById('userName').textContent=fullName||'Пользователь';
+   document.getElementById('userUsername').textContent=user.username?'@'+user.username:'Профиль Telegram';
+   document.getElementById('avatar').src=user.photo_url||'https://placehold.co/100x100/e5d1f6/76549a?text=♡';
+ }else{
+   document.getElementById('avatar').src='https://placehold.co/100x100/e5d1f6/76549a?text=♡';
+ }
+}
+function loadBonusData(){
+ try{
+   const saved=JSON.parse(localStorage.getItem(BONUS_STORAGE_KEY));
+   if(saved&&typeof saved==='object'){
+     bonusData.bonus=Math.max(0,Number(saved.bonus)||0);
+     bonusData.lastJarCollect=Number(saved.lastJarCollect)||0;
+     bonusData.streak=Number(saved.streak)||0;
+   }
+ }catch(e){console.warn(e)}
+}
+function topupRequest(){
+ alert('Пополнение рублёвого баланса пока не подключено. Сейчас доступна оплата услуг напрямую Telegram Stars.');
+}
+loadBonusData();
+loadTelegramProfile();
+renderServices();
+renderBonusUI();
+</script>
+</body>
+</html>
